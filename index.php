@@ -1,6 +1,8 @@
 <?php 
 require __DIR__ . "/repositories/movie-repositories.php";
-$bannerimgpath = "../../../assets/images/banner/banner-temp.png";
+require __DIR__ . "/middleware/auth.php";
+require __DIR__ . "/repositories/user-repositories.php";
+$bannerimgpath = "/assets/images/banner/banner-temp.png";
 $content = "home.php";
 $Watchme = "assets/images/logo/watchme.png";
 $search = $_GET["search"] ?? '';
@@ -9,14 +11,19 @@ $genre = $_GET["genre"] ?? '';
 $year = $_GET["year"] ?? '';
 $limit = 20;
 $movies = getMovies($search, $limit, $category, $genre, $year);
-
+sessionStart();
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>WatchMe: HD live streaming web</title>
-    <link rel="stylesheet" href="styles/index.css">
+    <?php if(checkSettingsByUserId() == "dark"): ?>
+        <link rel="stylesheet" href="styles/index.css">
+    <?php else:?>
+        <link rel="stylesheet" href="styles/light.css">
+
+    <?php endif ?>
     <link rel="icon" href="assets/images/logo/watchme.png" type="image/x-icon">
 </head>
 <body>

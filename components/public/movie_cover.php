@@ -1,8 +1,12 @@
 <?php
-$currentPage = $_SERVER['PHP_SELF'];
+$cover = ltrim($movie['cover_path'], './');
+$isAdminPage = strpos($_SERVER['PHP_SELF'] ?? '', '/pages/admin/') !== false;
+$movieUrl = $isAdminPage
+    ? "/pages/admin/movies/moviepage.php?movie=" . $movie['movie_id']
+    : "/pages/public/movies/moviepage.php?movie=" . $movie['movie_id'];
 ?>
-<a class="movie pointer-button" href="<?= (strpos($currentPage, '/pages/public/') === 0 ? '../../../' : '') ?>pages/public/movies/moviepage.php?movie=<?= $movie['movie_id'] ?>">
-    <img class="cover" src="<?= (strpos($currentPage, '/pages/public/') === 0 ? '../../../' : '') ?><?=$movie['cover_path'] ?>">
+<a class="movie pointer-button" href="<?= $movieUrl ?>">
+    <img class="cover" src="/<?= $cover ?>">
     <div class="movie-bottom-text">
         <div class="movie-card-title">
             <span><?= $movie['title'] ?></span>

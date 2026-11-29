@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../../../repositories/genre-repositories.php";
 require __DIR__ . "/../../../repositories/movie-repositories.php";
+require __DIR__ . "/../../../repositories/user-repositories.php";
 $banner_title = genreCheck()[0];
 $banner_paragraph = genreCheck()[1];
 $bannerimgpath = genreCheck()[2];
@@ -17,7 +18,11 @@ $genres = getGenres();
 <html>
 <head>
     <title><?= $_GET["genre"] ?? 'Genre' ?></title>
-    <link rel="stylesheet" href="../../../styles/index.css">
+    <?php if(checkSettingsByUserId() == "dark"): ?>
+        <link rel="stylesheet" href="/styles/index.css">
+    <?php else:?>
+        <link rel="stylesheet" href="/styles/light.css">
+    <?php endif ?>
     <link rel="icon" href="/assets/images/logo/watchme.png" type="image/x-icon">
 </head>
 <body>

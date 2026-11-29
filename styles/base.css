@@ -15,6 +15,7 @@ a {
 }
 
 main {
+    color: white;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -32,6 +33,12 @@ main {
     justify-content: flex-start;
 }
 
+.row{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
 section.movies_group{
     display: flex;
     flex-direction: row;
@@ -39,4 +46,15 @@ section.movies_group{
     justify-content: flex-start;
     gap: 29px;
     row-gap: 30px;
+}
+
+.gap{
+    gap: 30px;
+}
+
+#login_button{
+    padding: 10px 20px;
+    color: white;
+    background-color: #0009FF;
+    border-radius: 5px;
 }
