@@ -129,6 +129,30 @@ pwl-ppl/
 
 ---
 
+## Instalasi
+
+1. **Download Proyek**
+   Unduh atau *clone* repositori proyek ini ke komputer Anda, lalu ekstrak file jika berbentuk arsip (`.zip`).
+
+2. **Simpan Database**
+   * Buat database baru bernama `watchme` di MySQL/MariaDB.
+   * Impor file database (`.sql`) ke dalam database tersebut.
+   * Sesuaikan konfigurasi koneksi database pada `config/database.php` jika diperlukan.
+
+3. **Jalankan Server PHP di Root**
+   Buka terminal pada folder *root* proyek (`pwl-ppl/`), lalu jalankan perintah berikut (ganti `[port]` dengan port yang diinginkan, misalnya `8000`):
+   ```bash
+   php -S localhost:[port]
+   ```
+
+4. **Akses Aplikasi**
+   Buka browser dan kunjungi URL berikut:
+   ```text
+   http://localhost:[port]
+   ```
+
+---
+
 ## Kontribusi
 
 Proyek ini dikembangkan oleh tim dengan pembagian peran dan kontribusi sebagai berikut:
