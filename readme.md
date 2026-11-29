@@ -11,3 +11,4 @@ WATCHME adalah aplikasi desktop untuk mencari dan menyimpan daftar film yang ing
 - **Edit Profil:** Ubah dan perbarui data profil akun.
 - **Ganti Tema:** Sesuaikan tema tampilan aplikasi (terang/gelap) agar nyaman di mata.
 - **Manajemen Data (CRUD):** Mendukung fitur Create, Read, Update, dan Delete untuk menambah, melihat, mengubah, serta menghapus data pada aplikasi.
+- **Daftar Favorit (Favorite List):** Menandai dan menyimpan film kesukaan ke dalam halaman favorit khusus agar mudah diakses kapan saja.
