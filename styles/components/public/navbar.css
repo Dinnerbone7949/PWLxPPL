@@ -37,7 +37,7 @@ navbar {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    width: 370px;
+    width: 400px;
 }
 
 .icon {
@@ -53,8 +53,8 @@ navbar {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    width: 80px;
+    justify-content: space-evenly;
+    width: 150px;
 }
 
 #right-navbar-option input {

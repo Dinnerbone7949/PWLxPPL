@@ -1,11 +1,25 @@
 <?php
 require_once __DIR__ . "/../config/database.php";
+
 function getGenres()
 {
   global $pdo;
   $query = "select * from genres";
   $stmt = $pdo->prepare($query);
   $stmt->execute();
+  $genres = $stmt->fetchAll();
+
+  return $genres;
+}
+
+function getGenresById($id)
+{
+  global $pdo;
+  $query = "select name, title from genres join movie_genres on genres.id = movie_genres.genre_id join movie_details on movie_genres.movie_id = movie_details.head_id where head_id = :id";
+  $stmt = $pdo->prepare($query);
+  $stmt->execute([
+    'id' => $id,
+  ]);
   $genres = $stmt->fetchAll();
 
   return $genres;

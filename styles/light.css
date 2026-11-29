@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('light/base.css');
+@import url('light/components/public/navbar.css');
+@import url('light/components/public/movie.css');
+@import url('light/components/public/footer.css');
+@import url('light/components/public/banner.css');
+@import url('light/components/public/form.css');
+@import url('light/components/public/control.css');
+@import url('light/pages/search.css');
+@import url('light/pages/auth.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins';
+}
+
+body {
+    background-color: #EFF0F2;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color:black;
+}
+
+main {
+    color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 50px 50px;
+    min-height: 400px;
+}
+
+.pointer-button{
+    cursor: pointer;
+} 
+
+.column{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+section.movies_group{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 29px;
+    row-gap: 30px;
+}
+
+.gap{
+    gap: 30px;
+}
+
+#login_button{
+    padding: 10px 20px;
+    color: white;
+    background-color: #0009FF;
+    border-radius: 5px;
+}

@@ -74,3 +74,10 @@
 .content-section{
     width: 600px;
 }
+
+#profile_cover{
+    background-color: white;
+    width: 250px;
+    height: 250px;
+    border-radius: 100%;
+}

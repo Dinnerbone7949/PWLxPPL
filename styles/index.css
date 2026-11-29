@@ -4,4 +4,10 @@
 @import url('components/public/movie.css');
 @import url('components/public/footer.css');
 @import url('components/public/banner.css');
+@import url('components/public/form.css');
+@import url('components/admin/admin_content.css');
 @import url('components/public/control.css');
+@import url('pages/search.css');
+@import url('pages/auth.css');
+
+

@@ -1,0 +1,29 @@
+#main-privacy {
+    display: flex;
+    flex-direction: row;
+    gap: 100px;
+    padding: 100px;
+    align-items: center;
+    justify-content: center;
+}
+.privacy-contain {
+    width: 500px;
+    height: 200px;
+    border: 1px solid white;
+    border-radius: 15px;
+    padding: 20px;
+}
+.privacy-contain h2 {
+    font-size: 27px;
+    margin: 0;
+}
+.privacy-contain p {
+    font-size: 18px;
+    margin: none;
+    text-align: justify ;
+}
+.privacy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}

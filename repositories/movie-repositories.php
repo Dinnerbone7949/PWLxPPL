@@ -96,3 +96,45 @@ function getMovie($id)
 
     return $movie;
 }
+
+function getMovieList($search = '', $limit = 1000)
+{
+    global $pdo;
+
+    $userId = $_SESSION['user']['id'] ?? 0;
+
+    $query = "SELECT mh.movie_id, mh.release_year, mh.duration, mh.cover_path, md.title, md.description, md.sinopsis
+              FROM favorites f
+              JOIN movies_head mh ON f.movie_id = mh.movie_id
+              JOIN movie_details md ON mh.movie_id = md.head_id
+              WHERE f.user_id = :user_id AND md.title LIKE :search
+              ORDER BY f.id DESC
+              LIMIT :limit";
+
+    $stmt = $pdo->prepare($query);
+
+    $stmt->execute([
+        'user_id' => $userId,
+        'search'  => "%$search%",
+        'limit'   => $limit,
+    ]);
+
+    return $stmt->fetchAll();
+}
+
+function isMovieFavorited($movieId, $userId)
+{
+    global $pdo;
+
+    if (!$userId || !$movieId) {
+        return false;
+    }
+
+    $stmt = $pdo->prepare("SELECT id FROM favorites WHERE user_id = :user_id AND movie_id = :movie_id LIMIT 1");
+    $stmt->execute([
+        'user_id'  => $userId,
+        'movie_id' => $movieId,
+    ]);
+
+    return (bool) $stmt->fetch();
+}
